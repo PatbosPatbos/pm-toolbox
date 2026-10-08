@@ -1,85 +1,120 @@
 # PM Toolbox
 
-A better markdown editing and kanban board experience for product builders.
+PM Toolbox is a markdown-first editing toolkit for VS Code:
 
-**[Install from VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=MakeBetterProducts.pm-toolbox)**
+- WYSIWYG markdown editor with a "no-code" feeling.
+- Customize your reading experience with extended settings.
+- Markdown-powered kanban boards.
+- Slash commands, wiki links, templates, and Mermaid diagrams.
+- Read-only viewers for PDF, Word, Excel, and CSV/TSV files
 
-## Overview
+If you find a bug or have feature ideas, contact [support@makebetterproducts.com](mailto:support@makebetterproducts.com).
 
-PM Toolbox transforms your markdown files into a beautiful visual editing experience while keeping everything in standard markdown format. No proprietary formats, no lock-in.
+## Core features
 
-## Features
+### Markdown editor
 
-### WYSIWYG markdown editor
-
-- Real-time rendering as you type
-- Full markdown syntax support
-- Automatic dark/light theme matching
-
-### Slash command menu
-
-Type `/` to open a Notion-style command palette:
-
-- **Text blocks:** Headings (H1-H3), paragraphs, quotes
-- **Lists:** Bullet, numbered, checkbox
-- **Media:** Code blocks, tables, dividers
-- **Diagrams:** Mermaid flowcharts
-- **Templates:** Your custom templates (if configured)
+- Visual editing with markdown source of truth
+- Files keep their line endings. A file with Windows (CRLF) line endings stays CRLF after you edit and save.
+- YAML properties panel showing frontmatter as typed fields at the top of the document (`pmtoolbox.properties.visible`)
+- Slash commands (`/`) for text blocks, lists, quotes, callouts, tables, diagrams, links, and images
+- Table size picker plus table context actions (add/delete rows/columns, alignment)
+- Callout recognition and callout type switching (`NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`)
+- Wiki links (`[[Page]]` and `[[Page|Alias]]`) with file search
+- Links to files outside your workspace ask for confirmation before they open.
+- Left-to-right and right-to-left text direction support, with automatic detection for RTL-heavy documents
+- Mermaid diagram rendering with zoom, pan in fullscreen mode.
+- Outline rail and word/line counter overlays
+- Find (`Cmd/Ctrl+F`) and Replace (`Cmd/Ctrl+H`)
+- Paste or drop an image to save it to `pmtoolbox.files.attachmentsFolder` (or next to the document when the setting is empty) and insert a link to it. You can also insert images from the slash menu.
+- AI change tracking to see what AI tools changed in your documents.
+- Copy a selection to your AI chat with the selection toolbar's "Copy to chat" button.
+- Comments with a dedicated panel and inline badges. Add, edit, reply, and delete.
+- Export documents as PDF, HTML, or markdown
 
 ### Kanban boards
 
-Visual task management from markdown:
+- `.kanban` files open as board view by default
+- Parse markdown headings (`#`/`##`) as columns and checkbox items as cards
+- Drag-and-drop cards between columns
+- Card archive action (moves cards to hidden `Archive` column)
+- Optional card checkbox visibility (`pmtoolbox.kanban.displayCardCheckbox`)
+- Card text supports wiki links, tags (`#tag`), and inline dates (`@{YYYY-MM-DD}`)
+- Find (`Cmd/Ctrl+F`) and Replace (`Cmd/Ctrl+H`) in a board
+- Text that is not a card, such as notes under a column heading, stays in the file when you edit the board.
 
-- H2 headings (`## Column`) become columns
-- Checkbox items (`- [ ] Task`) become cards
-- Drag and drop between columns
-- Toggle task completion with checkboxes
+### Templates
 
-### Mermaid diagrams
+- Load templates recursively from `pmtoolbox.files.templateFolder`
+- YAML frontmatter support:
 
-- Insert via slash menu or write manually
-- Interactive zoom and pan controls
-- Theme-aware rendering
+```yaml
+---
+template_name: "Meeting Notes"
+template_description: "Sprint planning template"
+template_icon: "memo"
+---
+```
 
-### Custom templates
+- Template variables:
+  - `{{date}}`, `{{time}}`, `{{datetime}}`
+  - `{{year}}`, `{{month}}`, `{{day}}`
+  - `{{author}}` (inserts `User`), `{{title}}` (inserts nothing yet)
 
-Create reusable content blocks:
+### File viewers (read-only)
 
-- Load from a configured folder
-- YAML frontmatter for metadata
-- Template variables: `{{date}}`, `{{time}}`, `{{author}}`, etc.
+- PDF (`.pdf`)
+- Word (`.docx`)
+- Excel (`.xlsx`)
+- CSV/TSV (`.csv`, `.tsv`). Click a column header to sort.
 
 ## Getting started
 
-1. Open any `.md` file
-2. Right-click and select "Open With..." then "PM Toolbox"
-3. Start typing or use `/` to insert blocks
+1. Install PM Toolbox from the VS Code Marketplace.
+2. Open any `.md` file. PM Toolbox uses the CM6 markdown editor by default.
+3. Type `/` to open the slash menu.
+4. Create a `.kanban` file or run `PM Toolbox: Create New Kanban Board`.
 
-For kanban boards:
+## Commands
 
-- `.kanban` files open automatically as boards (just rename a `.md` file)
-- Or right-click any `.md` file and select "Kanban Board"
+- `PM Toolbox: Find`
+- `PM Toolbox: Find and Replace`
+- `PM Toolbox: Set text direction`
+- `PM Toolbox: Convert to Kanban Board`
+- `PM Toolbox: Convert to Markdown`
+- `PM Toolbox: Create New Kanban Board`
+- `PM Toolbox: Toggle Extension On/Off`
+- `PM Toolbox: Copy selection to chat`
+- `PM Toolbox: Export to... (PDF, HTML, MD)`
 
-## Configuration
+## Key settings
 
-| Setting                                | Description                                    | Default |
-| -------------------------------------- | ---------------------------------------------- | ------- |
-| `pmtoolbox.templateFolder`             | Path to folder containing template `.md` files | (empty) |
-| `pmtoolbox.kanban.displayCardCheckbox` | Show checkboxes on kanban cards                | `true`  |
+- `pmtoolbox.lookAndFeel.typography.headingFont`
+- `pmtoolbox.lookAndFeel.typography.headingAlignment`
+- `pmtoolbox.lookAndFeel.typography.bodyFont`
+- `pmtoolbox.lookAndFeel.typography.bodyAlignment`
+- `pmtoolbox.lookAndFeel.textDirection`
+- `pmtoolbox.lookAndFeel.textScale`
+- `pmtoolbox.lookAndFeel.width`
+- `pmtoolbox.editor.concealMode`
+- `pmtoolbox.editor.showCommentsInline`
+- `pmtoolbox.properties.visible`
+- `pmtoolbox.diff.aiDiffMode`
+- `pmtoolbox.files.templateFolder`
+- `pmtoolbox.files.attachmentsFolder`
+- `pmtoolbox.kanban.displayCardCheckbox`
 
-## Licensing
+## File associations
 
-PM Toolbox includes a **30-day free trial**. After the trial expires, the editor enters read-only mode until a license is purchased.
-
-- **Trial period:** 30 days of full functionality
-- **After trial:** View files in read-only mode
-- **License:** One-time purchase at [makebetterproducts.gumroad.com](https://makebetterproducts.gumroad.com/l/notebook-md)
-
-## Support
-
-- **Issues:** [GitHub Issues](https://github.com/PatbosPatbos/pm-toolbox/issues)
-- **Email:** [support@makebetterproducts.com](mailto:support@makebetterproducts.com)
+| Extension           | Default PM Toolbox editor        |
+| ------------------- | -------------------------------- |
+| `.md`             | PM Toolbox                       |
+| `.kanban`         | Kanban Board                     |
+| `.pdf`            | PDF Viewer (read-only)           |
+| `.docx`, `.doc` | Word Document Viewer (read-only) |
+| `.xlsx`         | Excel Viewer (read-only)         |
+| `.csv`, `.tsv`  | CSV Viewer (read-only)           |
 
 ## Requirements
 
-- VS Code 1.85.0 or later
+- VS Code `1.85.0` or later
